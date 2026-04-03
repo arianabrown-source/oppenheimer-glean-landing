@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Oppenheimer + Glean: compliance-first knowledge for CISOs and security teams</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --primary: #004c97;
+      --accent: #00a3e0;
+      --bg: #f5f7fa;
+      --text: #1f2933;
+      --muted: #6b7280;
+      --card-bg: #ffffff;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    header {
+      padding: 16px 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header .logo {
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--primary);
+    }
+    header .tagline {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: right;
+    }
+    .hero {
+      background: linear-gradient(135deg, #ffffff, #e5f3ff);
+      border-radius: 16px;
+      padding: 24px 20px 24px;
+      margin-bottom: 32px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    .hero-eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .hero h1 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+    .hero p {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 18px;
+      max-width: 620px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-primary:hover {
+      background: #003366;
+      text-decoration: none;
+    }
+    .hero-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    section {
+      margin-bottom: 32px;
+    }
+    section h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+    section p {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .why-now-list,
+    .consequences-list,
+    .roi-list {
+      list-style: disc;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 16px 14px 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .social-proof-tile h3 {
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+    .social-proof-tile .meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .social-proof-tile .metric {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .roi-highlight {
+      background: #0f172a;
+      color: #e5f3ff;
+      border-radius: 16px;
+      padding: 18px 16px 16px;
+    }
+    .roi-highlight h2 {
+      color: #e5f3ff;
+      margin-bottom: 8px;
+    }
+    .roi-number {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .roi-sub {
+      font-size: 13px;
+      color: #bfdbfe;
+      margin-bottom: 10px;
+    }
+    .roi-detail {
+      font-size: 13px;
+      color: #e5f3ff;
+      margin-bottom: 6px;
+    }
+    .footer-cta {
+      text-align: center;
+      margin-top: 32px;
+    }
+    .footer-cta p {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .footer-cta .btn-primary {
+      padding: 10px 24px;
+      font-size: 15px;
+    }
+    @media (max-width: 768px) {
+      .grid,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 18px 14px 18px;
+      }
+      .hero h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">Glean</div>
+      <div class="tagline">
+        Compliance-first AI for regulated financial services
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-eyebrow">For Bradley Hildreth, CISO &amp; Managing Director</div>
+        <h1>Oppenheimer + Glean: compliance-first knowledge for CISOs and security teams</h1>
+        <p>
+          Oppenheimer is investing in data architecture and early Copilot pilots to power AI across a complex broker-dealer, wealth, and investment banking footprint.<br />
+          Glean adds the governed knowledge layer under that strategy—so your security and compliance teams can answer examiner, auditor, and board questions in minutes, not days.
+        </p>
+        <div class="hero-ctas">
+          <a href="#cta" class="btn-primary">Review a 25-minute compliance workflow session</a>
+          <span class="hero-meta">Designed around SEC/FINRA, BSA/AML, and global conduct requirements.</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Why now for Oppenheimer’s security &amp; compliance teams</h2>
+        <p>
+          As a US broker-dealer with global operations, Oppenheimer sits at the intersection of SEC and FINRA rulemaking, Bank Secrecy Act/AML enforcement, Reg BI and conduct rules, and MiFID II obligations through Oppenheimer Europe Ltd.<br />
+          The firm has already invested heavily in AML remediation and data architecture—and is now rolling out AI tools that must respect complex entitlements and retention rules.
+        </p>
+        <ul class="why-now-list">
+          <li>Regulators expect faster, better-documented AML and cyber responses after prior enforcement actions across the broker-dealer sector.</li>
+          <li>Data-architecture and Copilot investments only pay off if AI can see (and govern) evidence across email, archives, trade and surveillance systems, CRM, and research portals.</li>
+          <li>Exam frequency and thematic reviews continue to increase—raising the bar on how quickly you can prove “who knew what, when.”</li>
+        </ul>
+        <p style="margin-top:8px; font-size:13px; color:var(--muted);">
+          If nothing changes, exam readiness will continue to depend on ad-hoc heroics from AML, IR, and supervision teams—and every new AI project will add governance risk rather than reducing it.
+        </p>
+        <ul class="consequences-list">
+          <li>Exam prep consumes weeks of manual evidence gathering across disconnected systems.</li>
+          <li>Supervisors, advisors, and bankers receive inconsistent guidance across lines of business.</li>
+          <li>AI pilots stall when security can’t guarantee least-privilege, auditability, and jurisdictional boundaries.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Compliance &amp; risk outcomes with Glean</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Audit-ready evidence in minutes</h3>
+            <p>
+              Glean unifies email, documents, surveillance notes, policies, and training records into a single, permission-aware index. Investigators and exam teams can assemble case files and exam responses in minutes rather than hunting across systems for days.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Consistent answers across lines of business</h3>
+            <p>
+              Supervisory procedures, AML playbooks, Reg BI guidance, and product disclosures surface as one trusted answer wherever people work—so wealth, IB, and capital markets teams follow the same current guidance every time.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Fewer manual hours in exams &amp; investigations</h3>
+            <p>
+              AML, cyber IR, and surveillance analysts spend less time pulling logs, emails, trade records, and historical guidance—and more time on judgment. That reduces both overtime during exams and the operational drag of every new review.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Financial services teams already doing this</h2>
+        <div class="grid-2">
+          <div class="card social-proof-tile">
+            <h3>North American digital wealth platform</h3>
+            <div class="meta">Wealth &amp; brokerage · Regulated financial services</div>
+            <div class="metric">98% employee adoption and ~$1M/year in productivity savings by unifying research, policies, and client documentation in a single, governed AI layer.</div>
+          </div>
+          <div class="card social-proof-tile">
+            <h3>Top-20 global bank</h3>
+            <div class="meta">Universal bank · 40,000+ employees</div>
+            <div class="metric">Freed up ~10% of employee work time by connecting front-office, operations, and compliance knowledge under a permission-aware AI platform.</div>
+          </div>
+          <div class="card social-proof-tile">
+            <h3>US mid-market bank</h3>
+            <div class="meta">Commercial &amp; consumer bank · US, OCC/FDIC/FRB</div>
+            <div class="metric">Automated credit-memo and policy lookups, shrinking manual document gathering across multiple repositories to a few clicks for lenders and risk teams.</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="roi-highlight">
+          <h2>What this could mean for Oppenheimer</h2>
+          <div class="roi-number">≈ $3M–$5M per year</div>
+          <div class="roi-sub">Modeled reduction in exam, AML, cyber incident, and supervision hours at Oppenheimer’s scale</div>
+          <p class="roi-detail">
+            With roughly 3,000 employees and 924 advisors across 88 US offices, even 2–3 hours per week reclaimed from manual evidence gathering, policy hunting, and incident reconstruction for a few hundred compliance, AML, and security staff translates into multi-million-dollar annual savings—before considering avoided fines or reputational risk.
+          </p>
+          <p class="roi-detail">
+            Benchmarked against a $500,000 annual platform investment, that’s on the order of a 6–10× ROI with a payback period measured in 1–2 months, assuming typical exam frequency and current manual workload.
+          </p>
+          <ul class="roi-list">
+            <li>Compliance-only savings modeled from exam prep, AML investigations, surveillance reviews, and complaint/issue handling.</li>
+            <li>Does not include additional upside from productivity gains in wealth, investment banking, or enterprise knowledge reuse.</li>
+            <li>Assumptions can be refined quickly with your actual headcount, wage, and workload data in a working session.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="cta" class="footer-cta">
+        <p>
+          The question isn’t whether regulators will keep raising the bar on AML, cyber, and conduct—it’s whether Oppenheimer can answer faster, with less manual work and more confidence in what AI is allowed to see.
+        </p>
+        <a href="#" class="btn-primary">Book a working session</a>
+        <p style="margin-top:8px; font-size:12px; color:var(--muted);">
+          25 minutes to walk through a live exam or incident workflow and pressure-test whether Glean’s governed AI layer fits your security and compliance standards.
+        </p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
+
+Add landing page
